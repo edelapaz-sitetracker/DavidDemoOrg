@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>PPA: Stamp Unit Price from Corresponding Rate Card {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PPA: Stamp Unit Price from Corresponding Rate Card</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Corresponding_Rate_Card</name>
+        <label>Get Corresponding Rate Card</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Populate_Unit_Price_on_PPA</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sitetracker__st_Item__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.sitetracker__Item__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Seller_Account_ID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.sitetracker__Planned_Resource__r.Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Rate_Card_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Account Payable</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>sitetracker__st_Rate_Card_Line__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>sitetracker__st_Unit_Price__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Populate_Unit_Price_on_PPA</name>
+        <label>Populate Unit Price on PPA</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Cost_Per_Unit__c</field>
+            <value>
+                <elementReference>Get_Corresponding_Rate_Card.sitetracker__st_Unit_Price__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Corresponding_Rate_Card</targetReference>
+        </connector>
+        <filterFormula>OR(
+ISNEW(),
+ISCHANGED({!$Record.sitetracker__Planned_Resource__c})
+)</filterFormula>
+        <object>sitetracker__Production_Line_Allocation__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

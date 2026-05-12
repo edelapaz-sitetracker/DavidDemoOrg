@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>SalesforceTroubleshootingAgentController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Allows users to run the Salesforce Troubleshooting Agent and call the OpenAI API Named Credential.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>OpenAI_API-OpenAI_API_Principal</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>OpenAI API Access</label>
+</PermissionSet>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Milestone__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>It will be marked with a dollar sign next to the activity. You can also identify them in the reports.</description>
+    <inlineHelpText>It will be marked with a dollar sign next to the activity. You can also identify them in the reports.</inlineHelpText>
+    <label>Financial Milestone?</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

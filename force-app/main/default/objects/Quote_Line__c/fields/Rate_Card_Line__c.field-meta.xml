@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rate_Card_Line__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Source Rate Card Line for default pricing. Lookup is optional.</description>
+    <label>Rate Card Line</label>
+    <referenceTo>sitetracker__st_Rate_Card_Line__c</referenceTo>
+    <relationshipLabel>Quote Lines</relationshipLabel>
+    <relationshipName>Quote_Lines</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

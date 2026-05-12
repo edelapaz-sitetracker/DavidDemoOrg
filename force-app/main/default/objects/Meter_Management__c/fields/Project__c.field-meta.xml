@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project__c</fullName>
+    <description>The parent project for the Meter Management object.</description>
+    <inlineHelpText>The parent project for the Meter Management object.</inlineHelpText>
+    <label>Project</label>
+    <referenceTo>sitetracker__Project__c</referenceTo>
+    <relationshipLabel>Meter Management</relationshipLabel>
+    <relationshipName>Meter_Management</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

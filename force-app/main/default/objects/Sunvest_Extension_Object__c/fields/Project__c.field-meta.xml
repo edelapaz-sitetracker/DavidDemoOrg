@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project__c</fullName>
+    <description>The parent project for the Sunvest Extension Object object.</description>
+    <inlineHelpText>The parent project for the Sunvest Extension Object object.</inlineHelpText>
+    <label>Project</label>
+    <referenceTo>sitetracker__Project__c</referenceTo>
+    <relationshipLabel>Sunvest Extension Object</relationshipLabel>
+    <relationshipName>Sunvest_Extension_Object</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

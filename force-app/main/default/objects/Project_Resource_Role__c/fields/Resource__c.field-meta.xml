@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resource__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Active Person Resource assigned to this Project role.</description>
+    <inlineHelpText>Only active Person Resources can be used for Project Resource Roles.</inlineHelpText>
+    <label>Resource</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <filterItems>
+            <field>sitetracker__Timesheet_User__c.sitetracker__Type__c</field>
+            <operation>equals</operation>
+            <value>Person</value>
+        </filterItems>
+        <filterItems>
+            <field>sitetracker__Timesheet_User__c.sitetracker__Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>sitetracker__Timesheet_User__c</referenceTo>
+    <relationshipName>Project_Resource_Roles_As_Resource</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

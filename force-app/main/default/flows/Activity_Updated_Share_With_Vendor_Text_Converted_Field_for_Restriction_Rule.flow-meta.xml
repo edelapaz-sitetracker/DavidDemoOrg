@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Record_Ad_hoc_record</name>
+        <label>Is Record Ad-hoc record?</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Update_Share_With_Vendor_Text_Converted_Field_to_match_Share_With_Vend</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_it_is_Ad_hoc</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.sitetracker__Ad_Hoc_act__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Share_With_Vendor_Text_Converted_Field_to_match_Share_With_Vendor_field</targetReference>
+            </connector>
+            <label>Yes, it is Ad-hoc</label>
+        </rules>
+    </decisions>
+    <description>Used in to set Restriction Rule for Vendor Portal viewing of Ad-Hoc Activities</description>
+    <environments>Default</environments>
+    <interviewLabel>Activity: {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Activity: Updated &quot;Share With Vendor (Text Converted)&quot; Field for Restriction Rule</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_1_of_Update_Share_With_Vendor_Text_Converted_Field_to_match_Share_With_Vend</name>
+        <label>Copy 1 of Update &quot;Share With Vendor (Text Converted&quot; Field to match &quot;Share With Vendor&quot; field</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Share_With_Vendor_Text_Converted__c</field>
+            <value>
+                <stringValue>N/A</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Share_With_Vendor_Text_Converted_Field_to_match_Share_With_Vendor_field</name>
+        <label>Update &quot;Share With Vendor (Text Converted&quot; Field to match &quot;Share With Vendor&quot; field</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Share_With_Vendor_Text_Converted__c</field>
+            <value>
+                <elementReference>$Record.Share_With_Vendor__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Record_Ad_hoc_record</targetReference>
+        </connector>
+        <filterFormula>OR(
+ISNEW(),
+ISCHANGED({!$Record.Share_With_Vendor__c})
+)</filterFormula>
+        <object>sitetracker__Activity__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

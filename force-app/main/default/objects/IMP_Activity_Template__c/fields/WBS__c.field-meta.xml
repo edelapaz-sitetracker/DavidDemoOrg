@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WBS__c</fullName>
+    <description>The Code for the Activity. It must be an unique identifier. i.e: 1.1, A1, A.1.2</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The Code for the Activity. It must be an unique identifier. i.e: 1.1, A1, A.1.2</inlineHelpText>
+    <label>WBS</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

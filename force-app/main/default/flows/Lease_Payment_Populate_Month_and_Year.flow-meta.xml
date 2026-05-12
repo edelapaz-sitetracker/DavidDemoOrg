@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Populate_Month_and_Year_Fields</name>
+        <label>Populate Month and Year Fields</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Payment_Month__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Formula_Month</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Payment_Year__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Formula_Year</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_Month</name>
+        <dataType>Number</dataType>
+        <expression>MONTH({!$Record.sitetracker__Payment_Date__c})</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Formula_Year</name>
+        <dataType>Number</dataType>
+        <expression>YEAR({!$Record.sitetracker__Payment_Date__c})</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Lease Payment: Populate Month and Year {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lease Payment: Populate Month and Year</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Populate_Month_and_Year_Fields</targetReference>
+        </connector>
+        <filterFormula>OR(
+ISNEW(),
+ISCHANGED({!$Record.sitetracker__Payment_Date__c})
+)</filterFormula>
+        <object>sitetracker__Lease_Payment__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

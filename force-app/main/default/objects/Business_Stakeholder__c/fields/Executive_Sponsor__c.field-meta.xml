@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Executive_Sponsor__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Indicates whether this stakeholder is an executive sponsor.</inlineHelpText>
+    <label>Executive Sponsor</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

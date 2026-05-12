@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>PLA_s_found</name>
+        <label>PLA&apos;s found?</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Get_Related_Finance_Line</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No records found</defaultConnectorLabel>
+        <rules>
+            <name>Yes_records_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PLAs</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_PLAs</targetReference>
+            </connector>
+            <label>Yes, records found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Was_a_related_Finance_Line_found</name>
+        <label>Was a related Finance Line found?</label>
+        <locationX>182</locationX>
+        <locationY>803</locationY>
+        <defaultConnectorLabel>No related Finance Line was found</defaultConnectorLabel>
+        <rules>
+            <name>Yes_a_related_Finance_Line_was_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Finance_Line.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Related_Finance_Line</targetReference>
+            </connector>
+            <label>Yes, a related Finance Line was found</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Production Plane Line: Delete PLAs {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Production Plane Line: Delete PLAs upon PPL Deletion</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <name>Delete_PLAs</name>
+        <label>Delete PLAs</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <connector>
+            <targetReference>Get_Related_Finance_Line</targetReference>
+        </connector>
+        <inputReference>Get_PLAs</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>Delete_Related_Finance_Line</name>
+        <label>Delete Related Finance Line</label>
+        <locationX>50</locationX>
+        <locationY>911</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Finance__c</elementReference>
+            </value>
+        </filters>
+        <object>sitetracker__Finance__c</object>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_PLAs</name>
+        <label>Get PLAs</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>PLA_s_found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sitetracker__Production_Plan_Line__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>sitetracker__Production_Line_Allocation__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Related_Finance_Line</name>
+        <label>Get Related Finance Line</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Was_a_related_Finance_Line_found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Finance__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>sitetracker__Finance__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_PLAs</targetReference>
+        </connector>
+        <object>sitetracker__Production_Plan_Line__c</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

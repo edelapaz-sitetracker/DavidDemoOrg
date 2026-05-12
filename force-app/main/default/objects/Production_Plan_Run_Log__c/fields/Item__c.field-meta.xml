@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Item__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Item</label>
+    <referenceTo>sitetracker__Item__c</referenceTo>
+    <relationshipLabel>Production Plan Run Logs</relationshipLabel>
+    <relationshipName>Production_Plan_Run_Logs_Item2</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

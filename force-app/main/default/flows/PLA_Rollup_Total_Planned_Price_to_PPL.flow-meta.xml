@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_up_Price</name>
+        <label>Add up Price</label>
+        <locationX>264</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>var_TotalPlannedPrice</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Through_Records_and_add_up_Price.Planned_Cost__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_Records_and_add_up_Price</targetReference>
+        </connector>
+    </assignments>
+    <environments>Default</environments>
+    <interviewLabel>PLA: Rollup Total Planned Price to PPL {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PLA: Rollup Total Planned Cost to PPL</label>
+    <loops>
+        <name>Loop_Through_Records_and_add_up_Price</name>
+        <label>Loop Through Records and add up Price</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <collectionReference>Get_all_PLA_records_related_to_PPL</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_up_Price</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_related_PPL</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_all_PLA_records_related_to_PPL</name>
+        <label>Get all PLA records related to PPL</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Through_Records_and_add_up_Price</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>sitetracker__Production_Plan_Line__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.sitetracker__Production_Plan_Line__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>sitetracker__Production_Line_Allocation__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Planned_Cost__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_related_PPL</name>
+        <label>Update related PPL</label>
+        <locationX>176</locationX>
+        <locationY>731</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.sitetracker__Production_Plan_Line__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Planned_Cost__c</field>
+            <value>
+                <elementReference>var_TotalPlannedPrice</elementReference>
+            </value>
+        </inputAssignments>
+        <object>sitetracker__Production_Plan_Line__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_all_PLA_records_related_to_PPL</targetReference>
+        </connector>
+        <filterFormula>OR(
+ISNEW(),
+ISCHANGED({!$Record.Cost_Per_Unit__c}),
+ISCHANGED({!$Record.sitetracker__Total_Planned_Amount__c}),
+ISCHANGED({!$Record.sitetracker__Planned_Resource__c})
+)</filterFormula>
+        <object>sitetracker__Production_Line_Allocation__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>var_TotalPlannedPrice</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+</Flow>
